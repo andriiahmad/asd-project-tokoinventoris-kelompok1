@@ -1,11 +1,10 @@
-"""Entry point CLI proyek semester Tahap 1 (Array of Struct)."""
-
 import os
 import sys
 
 from Fitur.pencarian import cari_barang
 from Fitur.penghapusan import hapus_barang
 from Fitur.produk import tambah_produk, tampilkan_produk
+from Fitur.undo import lihat_aksi_terakhir, undo_terakhir
 from Fitur.update import update_harga, update_stok
 
 # Seluruh produk disimpan dalam satu list; tidak ada database/file penyimpanan.
@@ -18,6 +17,8 @@ MENU = [
     ("4", "Update Stok Produk"),
     ("5", "Update Harga Produk"),
     ("6", "Hapus Produk"),
+    ("10", "Undo Aksi Terakhir"),
+    ("11", "Lihat Aksi Terakhir"),
     ("0", "Keluar"),
 ]
 
@@ -49,8 +50,12 @@ def main():
             update_harga(daftar_produk)
         elif pilihan == "6":
             hapus_barang(daftar_produk)
+        elif pilihan == "10":
+            undo_terakhir(daftar_produk)
+        elif pilihan == "11":
+            lihat_aksi_terakhir()
         else:
-            print("Pilihan tidak tersedia. Masukkan 0 sampai 6.")
+            print("Pilihan tidak tersedia. Pilih nomor menu yang ada.")
         input("\nTekan Enter untuk kembali ke menu...")
 
 
