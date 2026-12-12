@@ -1,8 +1,8 @@
-"""Operasi F1 dan F2 menggunakan Array of Struct (list of dict)."""
-
 import math
 
 from Fitur.undo import rekam_undo
+
+
 def cari_kode_produk(daftar_produk, kode_produk):
     """Cari kode unik secara persis tanpa membedakan kapital."""
     kode_normal = kode_produk.strip().casefold()
@@ -75,6 +75,7 @@ def tambah_produk(daftar_produk):
             print("Stok harus berupa bilangan bulat.")
 
     tambah_produk_inti(daftar_produk, kode_produk, nama, kategori, harga, stok)
+    rekam_undo("TAMBAH", kode_produk, "-")
     print(f"Produk {nama} berhasil ditambahkan.")
 
 
