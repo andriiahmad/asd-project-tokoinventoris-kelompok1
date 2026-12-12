@@ -18,6 +18,19 @@ def format_rupiah(harga):
     return "Rp " + nilai.replace(",", "_").replace(".", ",").replace("_", ".")
 
 
+def tambah_produk_inti(daftar_produk, kode_produk, nama, kategori, harga, stok):
+    """Tambah produk ke daftar tanpa input/print; data sudah divalidasi pemanggil."""
+    produk = {
+        "kode_produk": kode_produk,
+        "nama": nama,
+        "kategori": kategori,
+        "harga": harga,
+        "stok": stok,
+    }
+    daftar_produk.append(produk)
+    return produk
+
+
 def tambah_produk(daftar_produk):
     """Minta lima atribut produk; ulangi input hingga valid."""
     while True:
@@ -61,13 +74,7 @@ def tambah_produk(daftar_produk):
         except ValueError:
             print("Stok harus berupa bilangan bulat.")
 
-    daftar_produk.append({
-        "kode_produk": kode_produk,
-        "nama": nama,
-        "kategori": kategori,
-        "harga": harga,
-        "stok": stok,
-    })
+    tambah_produk_inti(daftar_produk, kode_produk, nama, kategori, harga, stok)
     print(f"Produk {nama} berhasil ditambahkan.")
 
 

@@ -4,12 +4,13 @@ from Fitur.produk import cari_kode_produk
 
 
 def hapus_produk(daftar_produk, kode_produk):
-    """Hapus berdasarkan kode tepat; kembalikan produk yang dihapus atau None."""
+    """Hapus berdasarkan kode tepat; kembalikan (produk, posisi) atau None."""
     produk = cari_kode_produk(daftar_produk, kode_produk)
     if produk is None:
         return None
-    daftar_produk.remove(produk)
-    return produk
+    posisi = daftar_produk.index(produk)
+    del daftar_produk[posisi]
+    return produk, posisi
 
 
 def hapus_barang(daftar_produk):
