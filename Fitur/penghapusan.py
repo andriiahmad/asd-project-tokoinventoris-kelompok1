@@ -1,10 +1,8 @@
-"""F6: hapus produk menggunakan kode unik dengan konfirmasi."""
-
 from Fitur.produk import cari_kode_produk
+from Fitur.undo import rekam_undo
 
 
 def hapus_produk(daftar_produk, kode_produk):
-    """Hapus berdasarkan kode tepat; kembalikan (produk, posisi) atau None."""
     produk = cari_kode_produk(daftar_produk, kode_produk)
     if produk is None:
         return None
@@ -27,5 +25,6 @@ def hapus_barang(daftar_produk):
     if konfirmasi != "y":
         print("Penghapusan dibatalkan.")
         return
-    hapus_produk(daftar_produk, kode)
+    _, posisi = hapus_produk(daftar_produk, kode)
+    rekam_undo("HAPUS", produk["kode_produk"], produk.copy(), posisi)
     print(f"Produk {produk['nama']} berhasil dihapus dari sistem.")

@@ -1,8 +1,7 @@
-"""F4 dan F5: pembaruan atribut stok dan harga produk."""
-
 import math
 
 from Fitur.produk import cari_kode_produk, format_rupiah
+from Fitur.undo import rekam_undo
 
 
 def ubah_stok(daftar_produk, kode_produk, stok_baru):
@@ -48,6 +47,7 @@ def update_stok(daftar_produk):
         print(f"Input tidak valid: {error}")
         return
     produk, stok_lama = hasil
+    rekam_undo("UBAH_STOK", produk["kode_produk"], stok_lama)
     print(f"Stok produk {produk['nama']} berhasil diperbarui: {stok_lama} menjadi {produk['stok']}.")
 
 
@@ -64,4 +64,5 @@ def update_harga(daftar_produk):
         print(f"Input tidak valid: {error}")
         return
     produk, harga_lama = hasil
+    rekam_undo("UBAH_HARGA", produk["kode_produk"], harga_lama)
     print(f"Harga produk {produk['nama']} berhasil diperbarui: {format_rupiah(harga_lama)} menjadi {format_rupiah(produk['harga'])}.")
