@@ -32,6 +32,9 @@ Di Windows dapat memakai `py main.py` jika perintah `python` tidak tersedia. Jik
 | 4 | F4 — Update Stok | Ganti nilai stok produk berdasarkan kode; stok bilangan bulat dan tidak negatif. |
 | 5 | F5 — Update Harga | Ganti harga produk berdasarkan kode; harga numerik lebih dari nol. |
 | 6 | F6 — Hapus Produk | Cari berdasarkan kode, tampilkan nama, minta konfirmasi `y/n` sebelum menghapus. |
+| 12 | Masuk Antrean Restok | Masukkan kode dan jumlah stok ke Queue; validasi produk serta jumlah. |
+| 13 | Lihat Antrean Restok | Tampilkan permintaan menurut urutan FIFO. |
+| 14 | Layani Antrean Restok | Konfirmasi permintaan terdepan, ubah stok, hapus antrean, dan kosongkan Stack undo. |
 | 0 | Keluar | Mengakhiri aplikasi. |
 
 ### Struktur data
@@ -61,7 +64,8 @@ asd-project-tokoinventoris-kelompok1/
 │   ├── produk.py                 # F1, F2, format tabel
 │   ├── pencarian.py              # F3
 │   ├── update.py                 # F4, F5
-│   └── penghapusan.py            # F6
+│   ├── penghapusan.py            # F6
+│   └── antrean.py                # Queue Q1-Q6 dan menu 12-14
 ├── .gitignore
 └── README.md
 ```

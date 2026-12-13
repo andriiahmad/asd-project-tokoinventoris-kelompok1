@@ -1,6 +1,7 @@
 import os
 import sys
 
+from Fitur.antrean import Queue, layani_antrean, lihat_antrean, masuk_antrean
 from Fitur.pencarian import cari_barang
 from Fitur.penghapusan import hapus_barang
 from Fitur.produk import tambah_produk, tampilkan_produk
@@ -9,6 +10,7 @@ from Fitur.update import update_harga, update_stok
 
 # Seluruh produk disimpan dalam satu list; tidak ada database/file penyimpanan.
 daftar_produk = []
+antrean_produk = Queue()
 
 MENU = [
     ("1", "Tambah Produk"),
@@ -19,6 +21,9 @@ MENU = [
     ("6", "Hapus Produk"),
     ("10", "Undo Aksi Terakhir"),
     ("11", "Lihat Aksi Terakhir"),
+    ("12", "Masuk Antrean Restok"),
+    ("13", "Lihat Antrean Restok"),
+    ("14", "Layani Antrean Restok"),
     ("0", "Keluar"),
 ]
 
@@ -54,6 +59,12 @@ def main():
             undo_terakhir(daftar_produk)
         elif pilihan == "11":
             lihat_aksi_terakhir()
+        elif pilihan == "12":
+            masuk_antrean(daftar_produk, antrean_produk)
+        elif pilihan == "13":
+            lihat_antrean(antrean_produk)
+        elif pilihan == "14":
+            layani_antrean(daftar_produk, antrean_produk)
         else:
             print("Pilihan tidak tersedia. Pilih nomor menu yang ada.")
         input("\nTekan Enter untuk kembali ke menu...")
