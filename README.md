@@ -32,6 +32,9 @@ Di Windows dapat memakai `py main.py` jika perintah `python` tidak tersedia. Jik
 | 4 | F4 — Update Stok | Ganti nilai stok produk berdasarkan kode; stok bilangan bulat dan tidak negatif. |
 | 5 | F5 — Update Harga | Ganti harga produk berdasarkan kode; harga numerik lebih dari nol. |
 | 6 | F6 — Hapus Produk | Cari berdasarkan kode, tampilkan nama, minta konfirmasi `y/n` sebelum menghapus. |
+| 7 | R2 — Tampilkan Seluruh Riwayat | Menampilkan semua node riwayat dan ringkasan jumlah per aksi. |
+| 8 | R3 — Riwayat per Produk | Menelusuri riwayat berdasarkan kode produk dan menampilkan yang ditemukan atau pesan tidak ditemukan. |
+| 9 | R4 — Riwayat Terbaru | Memvalidasi N dan menampilkan N catatan terbaru menggunakan tail/head riwayat. |
 | 12 | Masuk Antrean Restok | Masukkan kode dan jumlah stok ke Queue; validasi produk serta jumlah. |
 | 13 | Lihat Antrean Restok | Tampilkan permintaan menurut urutan FIFO. |
 | 14 | Layani Antrean Restok | Konfirmasi permintaan terdepan, ubah stok, hapus antrean, dan kosongkan Stack undo. |

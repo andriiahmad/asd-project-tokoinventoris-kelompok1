@@ -50,19 +50,24 @@ def undo_terakhir(daftar_produk):
         return
     entri = stack_undo.pop()
     aksi, kode, pulih = entri["aksi"], entri["kode_produk"], entri["data_pulih"]
+    from Fitur.riwayat import catat_riwayat
     if aksi == "TAMBAH":
         produk, _ = hapus_produk(daftar_produk, kode)
         print(f"Undo berhasil: penambahan produk {produk['nama']} dibatalkan.")
+        catat_riwayat("UNDO", {"kode_produk": kode, "nama": produk["nama"]}, produk["nama"], "-")
     elif aksi == "UBAH_STOK":
         produk, stok_sekarang = ubah_stok(daftar_produk, kode, pulih)
         print(f"Undo berhasil: stok produk {produk['nama']} dikembalikan dari {stok_sekarang} menjadi {pulih}.")
+        catat_riwayat("UNDO", {"kode_produk": kode, "nama": produk["nama"]}, stok_sekarang, pulih)
     elif aksi == "UBAH_HARGA":
         produk, harga_sekarang = ubah_harga(daftar_produk, kode, pulih)
         print(f"Undo berhasil: harga produk {produk['nama']} dikembalikan dari "
               f"{format_rupiah(harga_sekarang)} menjadi {format_rupiah(pulih)}.")
+        catat_riwayat("UNDO", {"kode_produk": kode, "nama": produk["nama"]}, harga_sekarang, pulih)
     elif aksi == "HAPUS":
         daftar_produk.insert(entri["posisi"], pulih)  # kembali ke posisi semula
         print(f"Undo berhasil: produk {pulih['nama']} dikembalikan ke daftar.")
+        catat_riwayat("UNDO", pulih, "-", pulih["nama"])
 
 
 def lihat_aksi_terakhir():

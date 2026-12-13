@@ -2,6 +2,7 @@ import math
 
 from Fitur.produk import cari_kode_produk, format_rupiah
 from Fitur.undo import rekam_undo
+from Fitur.riwayat import catat_riwayat
 
 
 def ubah_stok(daftar_produk, kode_produk, stok_baru):
@@ -48,6 +49,7 @@ def update_stok(daftar_produk):
         return
     produk, stok_lama = hasil
     rekam_undo("UBAH_STOK", produk["kode_produk"], stok_lama)
+    catat_riwayat("UBAH_STOK", produk, stok_lama, produk["stok"])
     print(f"Stok produk {produk['nama']} berhasil diperbarui: {stok_lama} menjadi {produk['stok']}.")
 
 
@@ -65,4 +67,5 @@ def update_harga(daftar_produk):
         return
     produk, harga_lama = hasil
     rekam_undo("UBAH_HARGA", produk["kode_produk"], harga_lama)
+    catat_riwayat("UBAH_HARGA", produk, harga_lama, produk["harga"])
     print(f"Harga produk {produk['nama']} berhasil diperbarui: {format_rupiah(harga_lama)} menjadi {format_rupiah(produk['harga'])}.")

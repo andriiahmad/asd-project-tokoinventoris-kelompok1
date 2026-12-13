@@ -3,6 +3,7 @@ from collections import deque
 from Fitur.produk import cari_kode_produk
 from Fitur.undo import kosongkan_undo
 from Fitur.update import ubah_stok
+from Fitur.riwayat import catat_riwayat
 
 
 class Queue:
@@ -128,6 +129,12 @@ def layani_antrean(daftar_produk, antrean):
     antrean.dequeue()
     kosongkan_undo()
     produk, stok_lama = hasil
+    catat_riwayat(
+        "LAYANI_RESTOK",
+        {"kode_produk": produk["kode_produk"], "nama": produk["nama"]},
+        stok_lama,
+        produk["stok"],
+    )
     print(
         f"Permintaan berhasil dilayani: stok {produk['nama']} "
         f"berubah dari {stok_lama} menjadi {produk['stok']}."

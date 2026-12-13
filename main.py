@@ -5,6 +5,11 @@ from Fitur.antrean import Queue, layani_antrean, lihat_antrean, masuk_antrean
 from Fitur.pencarian import cari_barang
 from Fitur.penghapusan import hapus_barang
 from Fitur.produk import tambah_produk, tampilkan_produk
+from Fitur.riwayat import (
+    tampilkan_riwayat,
+    tampilkan_riwayat_per_produk,
+    tampilkan_riwayat_terbaru,
+)
 from Fitur.undo import lihat_aksi_terakhir, undo_terakhir
 from Fitur.update import update_harga, update_stok
 
@@ -19,6 +24,9 @@ MENU = [
     ("4", "Update Stok Produk"),
     ("5", "Update Harga Produk"),
     ("6", "Hapus Produk"),
+    ("7", "Tampilkan Seluruh Riwayat"),
+    ("8", "Riwayat per Produk"),
+    ("9", "Riwayat Terbaru"),
     ("10", "Undo Aksi Terakhir"),
     ("11", "Lihat Aksi Terakhir"),
     ("12", "Masuk Antrean Restok"),
@@ -55,6 +63,12 @@ def main():
             update_harga(daftar_produk)
         elif pilihan == "6":
             hapus_barang(daftar_produk)
+        elif pilihan == "7":
+            tampilkan_riwayat()
+        elif pilihan == "8":
+            tampilkan_riwayat_per_produk()
+        elif pilihan == "9":
+            tampilkan_riwayat_terbaru()
         elif pilihan == "10":
             undo_terakhir(daftar_produk)
         elif pilihan == "11":

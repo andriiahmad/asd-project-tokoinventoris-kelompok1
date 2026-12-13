@@ -1,5 +1,6 @@
 from Fitur.produk import cari_kode_produk
 from Fitur.undo import rekam_undo
+from Fitur.riwayat import catat_riwayat
 
 
 def hapus_produk(daftar_produk, kode_produk):
@@ -27,4 +28,5 @@ def hapus_barang(daftar_produk):
         return
     _, posisi = hapus_produk(daftar_produk, kode)
     rekam_undo("HAPUS", produk["kode_produk"], produk.copy(), posisi)
+    catat_riwayat("HAPUS", produk, produk["nama"], "-")
     print(f"Produk {produk['nama']} berhasil dihapus dari sistem.")

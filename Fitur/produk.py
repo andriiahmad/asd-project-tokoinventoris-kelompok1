@@ -1,6 +1,7 @@
 import math
 
 from Fitur.undo import rekam_undo
+from Fitur.riwayat import catat_riwayat
 
 
 def cari_kode_produk(daftar_produk, kode_produk):
@@ -76,6 +77,12 @@ def tambah_produk(daftar_produk):
 
     tambah_produk_inti(daftar_produk, kode_produk, nama, kategori, harga, stok)
     rekam_undo("TAMBAH", kode_produk, "-")
+    catat_riwayat(
+        "TAMBAH",
+        {"kode_produk": kode_produk, "nama": nama},
+        "-",
+        f"harga={harga}; stok={stok}",
+    )
     print(f"Produk {nama} berhasil ditambahkan.")
 
 
