@@ -43,6 +43,10 @@ def update_stok(daftar_produk):
         return
     try:
         stok_baru = int(input("Masukkan stok baru: ").strip())
+    except ValueError:
+        print("Input tidak valid: stok harus berupa bilangan bulat.")
+        return
+    try:
         hasil = ubah_stok(daftar_produk, kode, stok_baru)
     except ValueError as error:
         print(f"Input tidak valid: {error}")
@@ -61,6 +65,10 @@ def update_harga(daftar_produk):
         return
     try:
         harga_baru = float(input("Masukkan harga baru: ").strip())
+    except ValueError:
+        print("Input tidak valid: harga harus berupa angka lebih dari 0.")
+        return
+    try:
         hasil = ubah_harga(daftar_produk, kode, harga_baru)
     except ValueError as error:
         print(f"Input tidak valid: {error}")

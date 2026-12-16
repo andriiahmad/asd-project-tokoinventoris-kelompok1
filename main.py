@@ -1,7 +1,7 @@
 import os
 import sys
 
-from Fitur.antrean import Queue, layani_antrean, lihat_antrean, masuk_antrean
+from Fitur.antrean import Queue, layani_terdepan, lihat_antrean, masuk_antrean
 from Fitur.pencarian import cari_barang
 from Fitur.penghapusan import hapus_barang
 from Fitur.produk import tambah_produk, tampilkan_produk
@@ -29,9 +29,9 @@ MENU = [
     ("9", "Riwayat Terbaru"),
     ("10", "Undo Aksi Terakhir"),
     ("11", "Lihat Aksi Terakhir"),
-    ("12", "Masuk Antrean Restok"),
-    ("13", "Lihat Antrean Restok"),
-    ("14", "Layani Antrean Restok"),
+    ("12", "Masuk Antrean Checkout"),
+    ("13", "Layani Pelanggan Terdepan"),
+    ("14", "Lihat Antrean Checkout"),
     ("0", "Keluar"),
 ]
 
@@ -76,9 +76,9 @@ def main():
         elif pilihan == "12":
             masuk_antrean(daftar_produk, antrean_produk)
         elif pilihan == "13":
-            lihat_antrean(antrean_produk)
+            layani_terdepan(daftar_produk, antrean_produk)
         elif pilihan == "14":
-            layani_antrean(daftar_produk, antrean_produk)
+            lihat_antrean(antrean_produk)
         else:
             print("Pilihan tidak tersedia. Pilih nomor menu yang ada.")
         input("\nTekan Enter untuk kembali ke menu...")

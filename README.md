@@ -32,12 +32,14 @@ Di Windows dapat memakai `py main.py` jika perintah `python` tidak tersedia. Jik
 | 4 | F4 — Update Stok | Ganti nilai stok produk berdasarkan kode; stok bilangan bulat dan tidak negatif. |
 | 5 | F5 — Update Harga | Ganti harga produk berdasarkan kode; harga numerik lebih dari nol. |
 | 6 | F6 — Hapus Produk | Cari berdasarkan kode, tampilkan nama, minta konfirmasi `y/n` sebelum menghapus. |
-| 7 | R2 — Tampilkan Seluruh Riwayat | Menampilkan semua node riwayat dan ringkasan jumlah per aksi. |
-| 8 | R3 — Riwayat per Produk | Menelusuri riwayat berdasarkan kode produk dan menampilkan yang ditemukan atau pesan tidak ditemukan. |
-| 9 | R4 — Riwayat Terbaru | Memvalidasi N dan menampilkan N catatan terbaru menggunakan tail/head riwayat. |
-| 12 | Masuk Antrean Restok | Masukkan kode dan jumlah stok ke Queue; validasi produk serta jumlah. |
-| 13 | Lihat Antrean Restok | Tampilkan permintaan menurut urutan FIFO. |
-| 14 | Layani Antrean Restok | Konfirmasi permintaan terdepan, ubah stok, hapus antrean, dan kosongkan Stack undo. |
+| 7 | R2 — Tampilkan Seluruh Riwayat | Tabel No, Waktu, Aksi, Kode, Nama Produk, Nilai Lama, Nilai Baru (lama ke baru) dan ringkasan jumlah per aksi, termasuk UNDO dan CHECKOUT. |
+| 8 | R3 — Riwayat per Produk | Menelusuri riwayat dari head berdasarkan kode produk (produk yang sudah dihapus tetap bisa dicari); pesan bila tidak ada. |
+| 9 | R4 — Riwayat Terbaru | Memvalidasi N (bilangan bulat lebih dari 0) dan menampilkan N catatan terbaru, dimulai dari tail lewat prev. |
+| 10 | U3 — Undo Aksi Terakhir | Membatalkan aksi teratas pada Stack (LIFO): tambah, ubah stok, ubah harga, atau hapus. Pesan khusus jika Stack kosong. |
+| 11 | U5 — Lihat Aksi Terakhir | Menampilkan jumlah aksi yang bisa dibatalkan dan aksi teratas tanpa membatalkannya (peek). |
+| 12 | Q2 — Masuk Antrean Checkout | Input nama pelanggan dan item keranjang (kode produk dan jumlah, ketik `selesai` untuk mengakhiri). Validasi nama, kode, jumlah, stok, produk ganda, dan keranjang kosong; `no_antrean` naik otomatis. |
+| 13 | Q3-Q5 — Layani Pelanggan Terdepan | Memeriksa semua item (harga dan stok terkini), meminta konfirmasi y/n, mengurangi stok, mencatat riwayat CHECKOUT per jenis produk, lalu mengosongkan Stack undo. Jawaban n membiarkan pelanggan tetap di depan. |
+| 14 | Q6 — Lihat Antrean Checkout | Tabel Posisi, No. Antrean, Nama Pelanggan, Jumlah Jenis Produk, Total Unit, dan pelanggan terdepan. |
 | 0 | Keluar | Mengakhiri aplikasi. |
 
 ### Struktur data
@@ -68,18 +70,21 @@ asd-project-tokoinventoris-kelompok1/
 │   ├── pencarian.py              # F3
 │   ├── update.py                 # F4, F5
 │   ├── penghapusan.py            # F6
-│   └── antrean.py                # Queue Q1-Q6 dan menu 12-14
+│   ├── riwayat.py                # Doubly Linked List R1-R4 dan menu 7-9
+│   ├── undo.py                   # Stack undo dan menu 10-11
+│   └── antrean.py                # Queue Q1-Q6 (antrean checkout) dan menu 12-14
 ├── .gitignore
 └── README.md
 ```
 
 ## Verifikasi manual
 
-Jalankan `python main.py` (atau `python3 main.py` di Debian/Linux), lalu coba menu 1 sampai 6. Pastikan validasi input, pencarian kode/nama, pembaruan stok dan harga, serta konfirmasi penghapusan bekerja sesuai brief.
+Jalankan `python main.py` (atau `python3 main.py` di Debian/Linux), lalu coba menu 1 sampai 6, lanjut menu 10 dan 11 (Undo), menu 12 sampai 14 (antrean checkout), dan terakhir 0 (keluar). Pastikan validasi input, pencarian kode/nama, pembaruan stok dan harga, konfirmasi penghapusan, serta pesan saat Stack atau antrean kosong bekerja sesuai brief. Saat menambah produk (menu 1), tekan `Ctrl+C` untuk membatalkan input tanpa menyimpan apa pun.
 
 ## Catatan untuk checkpoint UTS
 
 - Nama repository saat ini: `asd-project-tokoinventoris-kelompok1`, mengikuti pola `asd-project-[tema]-[nama kelompok]`.
 - Semua anggota harus berstatus collaborator dan memiliki commit dari akun GitHub masing-masing. Verifikasi melalui pengaturan repository dan daftar kontribusi.
 - Riwayat commit asli harus menunjukkan progres bertahap; jangan memalsukan atau mengubah tanggal commit.
-- Fokus tahap ini adalah enam fitur Array of Struct. Linked List, Stack, Queue, Tree, dan Sorting dikerjakan pada tahap selanjutnya sesuai addendum dosen.
+- Cakupan saat ini: enam fitur Array of Struct (F1-F6), Riwayat dengan Doubly Linked List (R1-R4), Undo dengan Stack (U1-U5), dan antrean checkout dengan Queue (Q1-Q6). Tree dan Sorting tidak dikerjakan (Addendum 4).
+- Setiap checkout yang berhasil (menu 13) sengaja mengosongkan Stack undo, sehingga aksi sebelumnya tidak bisa dibatalkan lagi (titik final transaksi).

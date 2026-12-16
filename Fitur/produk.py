@@ -1,7 +1,7 @@
 import math
 
 from Fitur.undo import rekam_undo
-from Fitur.riwayat import catat_riwayat
+from Fitur.riwayat import catat_riwayat, ringkasan_produk
 
 
 def cari_kode_produk(daftar_produk, kode_produk):
@@ -33,7 +33,22 @@ def tambah_produk_inti(daftar_produk, kode_produk, nama, kategori, harga, stok):
 
 
 def tambah_produk(daftar_produk):
-    """Minta lima atribut produk; ulangi input hingga valid."""
+    """Minta lima atribut produk; ulangi input hingga valid. Ctrl+C membatalkan."""
+    print("(Tekan Ctrl+C untuk membatalkan penambahan produk.)")
+    try:
+        data = _minta_data_produk(daftar_produk)
+    except (KeyboardInterrupt, EOFError):
+        print("\nPenambahan produk dibatalkan. Tidak ada data yang disimpan.")
+        return
+    kode_produk, nama, kategori, harga, stok = data
+    produk = tambah_produk_inti(daftar_produk, kode_produk, nama, kategori, harga, stok)
+    rekam_undo("TAMBAH", kode_produk, "-")
+    catat_riwayat("TAMBAH", produk, "-", ringkasan_produk(produk))
+    print(f"Produk {nama} berhasil ditambahkan.")
+
+
+def _minta_data_produk(daftar_produk):
+    """Tanya kelima atribut sampai valid; hanya membaca input, tidak mengubah data."""
     while True:
         kode_produk = input("Kode produk: ").strip()
         if not kode_produk:
@@ -75,15 +90,7 @@ def tambah_produk(daftar_produk):
         except ValueError:
             print("Stok harus berupa bilangan bulat.")
 
-    tambah_produk_inti(daftar_produk, kode_produk, nama, kategori, harga, stok)
-    rekam_undo("TAMBAH", kode_produk, "-")
-    catat_riwayat(
-        "TAMBAH",
-        {"kode_produk": kode_produk, "nama": nama},
-        "-",
-        f"harga={harga}; stok={stok}",
-    )
-    print(f"Produk {nama} berhasil ditambahkan.")
+    return kode_produk, nama, kategori, harga, stok
 
 
 def tampilkan_produk(daftar_produk):
